@@ -15,19 +15,18 @@ GitHub Pages로 무료 호스팅되며, 별도 서버·빌드 과정이 필요 �
 | `images/research/` | 연구분야 그림 | 드묾 |
 | `index.html` | 디자인·동작 (수정 불필요) | 거의 없음 |
 
-## 1. 처음 올리기 (GitHub Pages)
+## 1. 홈페이지 주소와 저장소
 
-1. https://github.com 에 로그인 → 오른쪽 위 **+** → **New repository**
-2. Repository name: `heal-lab` (원하는 이름) → **Public** 선택 → **Create repository**
-3. 만들어진 페이지에서 **uploading an existing file** 클릭
-4. 이 폴더(`heal-lab-site`) **안의 파일과 폴더 전부**를 드래그해서 올림
-   (`index.html`, `data.js`, `README.md`, `.nojekyll`, `images` 폴더)
-   - `.nojekyll` 은 숨김 파일이라 안 보이면 탐색기 **보기 → 숨긴 항목** 체크
-5. 아래 **Commit changes** 클릭
-6. 저장소의 **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main / (root)** → **Save**
-7. 1~2분 뒤 `https://<GitHub아이디>.github.io/heal-lab/` 에서 홈페이지가 열립니다.
+- 홈페이지: **https://mylily1204.github.io/**
+- 저장소(소스): https://github.com/mylily1204/mylily1204.github.io
+- 저장소에 변경을 올리면(commit) 1~2분 뒤 홈페이지에 자동 반영됩니다. (GitHub Pages, main 브랜치 / root)
 
-> 주소를 `https://<GitHub아이디>.github.io/` 로 쓰고 싶으면 저장소 이름을 `<GitHub아이디>.github.io` 로 만드세요.
+**내 컴퓨터에서 고친 뒤 한꺼번에 올리기** — 이 폴더에서 PowerShell을 열고:
+```
+git add -A
+git commit -m "업데이트 내용"
+git push
+```
 
 ## 2. 내용 수정하기 (가장 자주 하는 일)
 
@@ -62,6 +61,11 @@ GitHub Pages로 무료 호스팅되며, 별도 서버·빌드 과정이 필요 �
 **갤러리 추가** — 사진을 `images/gallery/` 에 올리고 `갤러리: [` 에 추가 (이벤트당 최대 6장, 클릭하면 크게 보기)
 ```js
 { 제목: "Lab Workshop", 날짜: "2027.02", 설명: "First lab workshop.", 사진: ["images/gallery/2027-ws-1.jpg", "images/gallery/2027-ws-2.jpg"] },
+```
+
+**포스터·발표 추가** — 포스터 이미지(가로 약 2400px)와 미리보기(가로 640px)를 `images/talks/` 에 올리고 `발표: [` 에 추가 → 카드를 누르면 포스터가 크게 열리고, 한 번 더 누르면 원본 크기로 확대
+```js
+{ 날짜: "2027.07", 종류: "Poster", 제목: "Poster title", 발표자: "Yejin Lee", 저자: "Y. Lee, M. Kim", 학회: "KIEE Summer Conference 2027", 수상: "", 사진: "images/talks/2027-xxx-thumb.jpg", 포스터: "images/talks/2027-xxx.jpg" },
 ```
 
 ### 주의할 점
