@@ -145,6 +145,35 @@
   .member .desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
   .subhead { font-size: 15px; font-weight: 800; color: var(--navy); margin: 40px 0 20px; padding-left: 12px; border-left: 4px solid var(--accent); }
   .subhead.first { margin-top: 0; }
+  /* member evolution (pixel icons) */
+  .px { width: 20px; height: 20px; image-rendering: pixelated; flex: none; }
+  .hero-split { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+  .evo { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 14px; padding: 12px 14px 14px; }
+  .evo-head { margin-bottom: 10px; text-align: center; }
+  .evo-title { font-family: "Press Start 2P", monospace; font-size: 10px; color: #b9e3a4; letter-spacing: .5px; }
+  .evo-track { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+  .evo-stage { width: 118px; background: rgba(255,255,255,.95); border-radius: 10px; padding: 10px 6px 9px; text-align: center; cursor: pointer; transition: transform .2s; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .evo-stage:hover { transform: translateY(-3px); }
+  .evo-stage.empty { cursor: default; background: rgba(255,255,255,.75); }
+  .evo-stage.empty .evo-px { filter: grayscale(.85) opacity(.45); }
+  .evo-stage.empty:hover { transform: none; }
+  .evo-px { width: 48px; height: 48px; display: block; margin: 0 auto 6px; }
+  .evo-stage:not(.empty) .evo-px { animation: evoBob 1.6s steps(2) infinite; }
+  @keyframes evoBob { 50% { transform: translateY(-3px); } }
+  .evo-lv { font-family: "Press Start 2P", monospace; font-size: 8px; color: #2e7d32; margin-bottom: 5px; }
+  .evo-name { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+  .evo-role { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .evo-count { display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #2e6b2e; background: #eaf5e3; border-radius: 10px; padding: 1px 8px; }
+  .evo-stage.empty .evo-count { color: #8a94a3; background: #eef0f3; }
+  .evo-arrow { align-self: center; color: #b9e3a4; font-size: 13px; animation: evoBlink 1.2s steps(2) infinite; }
+  @keyframes evoBlink { 50% { opacity: .35; } }
+  @media (max-width:560px){ #evoHero, .evo { width: 100%; } .evo-stage { width: auto; flex: 1; } .evo-px { width: 40px; height: 40px; } .evo-name { font-size: 13px; } .evo-arrow { font-size: 10px; } }
+  .evo-chip .px { width: 26px; height: 26px; }
+  .evo-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 12.5px; font-weight: 700; color: #2e6b2e; background: #eaf5e3; border-radius: 12px; padding: 2px 10px 2px 6px; vertical-align: middle; }
+  .av-wrap { position: relative; width: 120px; margin: 0 auto 14px; }
+  .av-wrap .avatar { margin: 0; }
+  .av-badge { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(15,42,94,.18); display: flex; align-items: center; justify-content: center; }
+  .av-badge .px { width: 24px; height: 24px; }
 
   .prof-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: start; }
   @media (max-width: 720px){ .prof-wrap { grid-template-columns: 1fr; } }
@@ -329,7 +358,7 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -499,7 +528,7 @@
 
 <!-- ═══════════════════ RESEARCHERS ═══════════════════ -->
 <div class="view" id="view-researchers">
-  <section class="page-hero"><div class="wrap"><span class="eyebrow">Members</span><h1>Researchers</h1><p>The people who make our research happen</p></div></section>
+  <section class="page-hero"><div class="wrap hero-split"><div><span class="eyebrow">Members</span><h1>Researchers</h1><p>The people who make our research happen</p></div><div id="evoHero"></div></div></section>
   <section><div class="wrap">
     <div id="memberGroups"></div>
     <div id="alumniBlock">
@@ -675,7 +704,36 @@
     ((m.연구관심||m.설명)?'<div class="interest"><span>Research interest</span>'+esc(m.연구관심||m.설명)+'</div>':'')+
     (m.이메일?'<div class="desc"><a href="mailto:'+esc(m.이메일)+'" style="color:var(--blue)">'+esc(m.이메일)+'</a></div>':'')+'</div>'; };
   var groups = [["Ph.D. Students", D.박사과정], ["M.S. Students", D.석사과정], ["Undergraduate Researchers", D.학부생]].filter(function(g){ return g[1] && g[1].length; });
-  $("memberGroups").innerHTML = groups.map(function(g,k){ return '<div class="subhead'+(k===0?' first':'')+'">'+g[0]+'</div><div class="grid grid-4">'+g[1].map(memberCard).join("")+'</div>'; }).join("") || "<p class='empty-note'>(No members listed yet)</p>";
+  // ── 멤버 진화 단계: 픽셀 아이콘 (16×16, 직접 그린 식물 그림) ──
+  var PX_PAL = { g:"#2e7d32", G:"#5cb85c", L:"#a5d66b", b:"#9c7356", d:"#6d4c3d", r:"#e0482b", R:"#a8281a", w:"#fff1e0", y:"#f6b93b", k:"#4a0e0b" };
+  var PX_ART = [
+    ["................","................","................","................","................",
+     "..LGG......GGL..",".LGGGG....GGGGL.",".GGGGGG..GGGGGG.","..gGGGGggGGGGg..","...ggg.gg.ggg...",
+     ".......gg.......",".......gg.......","....bbbbbbbb....","...bbbbbbbbbb...","..dddddddddddd..","................"],
+    ["................","......rrrr......",".....rrwrrr.....",".....rrrrRr.....",".....RrrrRR.....",
+     "......GRRG......",".....GGggGG.....",".......gg.......",".LGG...gg...GGL.","LGGGG..gg..GGGGL",
+     "GGGGGGggggGGGGGG",".gGGGGGggGGGGGg.","..ggg..gg..ggg..","....bbbbbbbb....","...bbbbbbbbbb...","..dddddddddddd.."],
+    ["......rrrr......",".....rwrrwr.....",".rr..rrrrrr..rr.","rwrr.RrrrrR.rrwr","rrrrrRRRRRRrrrrr",
+     ".rrwRRyyyyRRwrr.","..rrRydRRdyRrr..","..rrRyRkkRyRrr..","..rrRyRkkRyRrr..","..rrRydRRdyRrr..",
+     ".rrwRRyyyyRRwrr.","rrrrrRRRRRRrrrrr","rwrr..rrrr..rrwr",".rr..rwrrwr..rr.",".....rrrrrr.....","......rrrr......"]
+  ];
+  function pxIcon(i, cls){ var a = PX_ART[i] || PX_ART[0], s = "";
+    a.forEach(function(row, y){ var x = 0; while (x < 16) { var c = row[x]; if (c === ".") { x++; continue; } var n = 1; while (x+n < 16 && row[x+n] === c) n++; s += '<rect x="'+x+'" y="'+y+'" width="'+n+'" height="1" fill="'+PX_PAL[c]+'"/>'; x += n; } });
+    return '<svg class="'+(cls||"px")+'" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">'+s+'</svg>'; }
+  var EVO = D.멤버_진화 || [], evoOf = {};
+  EVO.forEach(function(e, i){ evoOf[e.그룹] = { e:e, i:i }; });
+  var groupKeys = [["Ph.D. Students","박사과정"], ["M.S. Students","석사과정"], ["Undergraduate Researchers","학부생"]];
+  var evoBanner = EVO.length ? '<div class="evo"><div class="evo-head"><span class="evo-title">HEAL Lab Evolution Path</span></div><div class="evo-track">' +
+    EVO.map(function(e, i){ var n = (D[e.그룹]||[]).length;
+      return (i ? '<div class="evo-arrow" aria-hidden="true">▶</div>' : '') + '<div class="evo-stage'+(n?'':' empty')+'" data-target="grp-'+esc(e.그룹)+'">'+pxIcon(i, "px evo-px")+'<div class="evo-lv">'+esc(e.단계)+'</div><div class="evo-name">'+esc(e.별명)+'</div><div class="evo-role">'+esc(e.영문)+'</div><div class="evo-count">'+(n ? n+(n>1?' members':' member') : 'Coming soon')+'</div></div>';
+    }).join("") + '</div></div>' : '';
+  memberCard = (function(base){ return function(m, gk){ var html = base(m), ev = evoOf[gk];
+    return ev ? html.replace(/(<img class="avatar"[^>]*>)/, '<div class="av-wrap">$1<span class="av-badge" title="'+esc(ev.e.단계+' '+ev.e.별명)+'">'+pxIcon(ev.i)+'</span></div>') : html; }; })(memberCard);
+  var groupsHTML = groupKeys.filter(function(g){ return D[g[1]] && D[g[1]].length; }).map(function(g, k){ var ev = evoOf[g[1]];
+    return '<div class="subhead'+(k===0?' first':'')+'" id="grp-'+g[1]+'">'+g[0]+(ev?'<span class="evo-chip">'+pxIcon(ev.i)+esc(ev.e.단계+' '+ev.e.별명)+'</span>':'')+'</div><div class="grid grid-4">'+D[g[1]].map(function(m){ return memberCard(m, g[1]); }).join("")+'</div>'; }).join("");
+  if ($("evoHero")) $("evoHero").innerHTML = evoBanner;
+  $("memberGroups").innerHTML = groupsHTML || "<p class='empty-note'>(No members listed yet)</p>";
+  document.querySelectorAll(".evo-stage").forEach(function(s){ s.addEventListener("click", function(){ var t = document.getElementById(s.dataset.target); if (t) t.scrollIntoView({ behavior:"smooth", block:"start" }); }); });
   if (D.졸업생 && D.졸업생.trim()) { $("alumniText").textContent = D.졸업생; } else { hide("alumniBlock"); hide("nav-alumni"); }
 
   // Gallery (비어 있으면 숨김)
