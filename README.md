@@ -17,8 +17,8 @@ GitHub Pages로 무료 호스팅되며, 별도 서버·빌드 과정이 필요 �
 
 ## 1. 홈페이지 주소와 저장소
 
-- 홈페이지: **https://mylily1204.github.io/**
-- 저장소(소스): https://github.com/mylily1204/mylily1204.github.io
+- 홈페이지: **https://kmu-heal.github.io/**
+- 저장소(소스): https://github.com/kmu-heal/kmu-heal.github.io
 - 저장소에 변경을 올리면(commit) 1~2분 뒤 홈페이지에 자동 반영됩니다. (GitHub Pages, main 브랜치 / root)
 
 **내 컴퓨터에서 고친 뒤 한꺼번에 올리기** — 이 폴더에서 PowerShell을 열고:
