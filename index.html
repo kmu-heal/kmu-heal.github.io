@@ -353,7 +353,12 @@
   .talk-presenter { font-size: 14px; }
   .talk-authors, .talk-conf { font-size: 13px; color: var(--muted); margin-top: 3px; }
   .talk-award { font-size: 13px; font-weight: 700; color: #a8650a; margin-top: 8px; }
-  .talk-type { display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:2px 8px; margin-right:8px; background:#e7eefb; color:#1f4fa0; }
+  .talk-group { margin-bottom: 48px; }
+  .talk-group:last-child { margin-bottom: 0; }
+  .talk-conf-head { font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 18px; padding-left: 12px; border-left: 4px solid var(--accent); line-height: 1.35; }
+  .talk-conf-head span { display: block; font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 3px; }
+  .talk-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; }
+  .talk-info h3 { font-size: 14.5px !important; }  .talk-type { display:inline-block; font-size:11px; font-weight:800; border-radius:6px; padding:2px 8px; margin-right:8px; background:#e7eefb; color:#1f4fa0; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -680,13 +685,18 @@
   $("patentList").innerHTML = (D.특허||[]).map(function(p){ return pubRow(p, "", true); }).join("") || none;
 
   // Talks & Posters
-  if ($("talkList")) { var tk = (D.발표||[]); $("talkList").innerHTML = tk.length ? '<div class="talk-grid">' + tk.map(function(t){
-    var big = t.포스터 || t.사진 || "", thumb = t.사진 || t.포스터 || "";
-    var img = thumb ? '<div class="talk-thumb"><img class="zoomable" src="'+esc(thumb)+'"'+(t.포스터?' data-full="'+esc(t.포스터)+'"':'')+' alt="'+esc(t.제목)+'" loading="lazy"><span>🔍 Click to view</span></div>' : '';
-    return '<article class="talk-card">'+img+'<div class="talk-info"><div class="talk-meta">'+(t.종류?'<span class="talk-type">'+esc(t.종류)+'</span>':'')+'<span class="gal-date">'+esc(t.날짜)+'</span></div>'+
-      '<h3>'+esc(t.제목)+'</h3>'+(t.발표자?'<div class="talk-presenter">Presenter: <b>'+esc(t.발표자)+'</b></div>':'')+(t.저자?'<div class="talk-authors">'+esc(t.저자)+'</div>':'')+
-      (t.학회?'<div class="talk-conf">'+esc(t.학회)+'</div>':'')+(t.수상?'<div class="talk-award">🏆 '+esc(t.수상)+'</div>':'')+'</div></article>';
-  }).join("") + '</div>' : "<p class='empty-note'>Conference talks and posters will be posted here soon.</p>"; }
+  if ($("talkList")) { var tk = (D.발표||[]);
+    // 같은 학회끼리 묶어서 학회 제목 아래 카드로 표시 (data.js 순서 유지)
+    var tgroups = []; tk.forEach(function(t){ var last = tgroups[tgroups.length-1]; if (last && last.conf === (t.학회||"")) last.items.push(t); else tgroups.push({ conf: t.학회||"", date: t.날짜, items: [t] }); });
+    var talkCard = function(t){
+      var thumb = t.사진 || t.포스터 || "";
+      var img = thumb ? '<div class="talk-thumb"><img class="zoomable" src="'+esc(thumb)+'"'+(t.포스터?' data-full="'+esc(t.포스터)+'"':'')+' alt="'+esc(t.제목)+'" loading="lazy"><span>🔍 Click to view</span></div>' : '';
+      return '<article class="talk-card">'+img+'<div class="talk-info"><div class="talk-meta">'+(t.종류?'<span class="talk-type">'+esc(t.종류)+'</span>':'')+'<span class="gal-date">'+esc(t.날짜)+'</span></div>'+
+        '<h3>'+esc(t.제목)+'</h3>'+(t.발표자?'<div class="talk-presenter">Presenter: <b>'+esc(t.발표자)+'</b></div>':'')+(t.저자?'<div class="talk-authors">'+esc(t.저자)+'</div>':'')+
+        (t.수상?'<div class="talk-award">🏆 '+esc(t.수상)+'</div>':'')+'</div></article>';
+    };
+    $("talkList").innerHTML = tk.length ? tgroups.map(function(g){ return '<div class="talk-group">'+(g.conf?'<h2 class="talk-conf-head">'+esc(g.conf)+'<span>'+esc(g.date)+' · '+g.items.length+(g.items.length>1?' posters':' poster')+'</span></h2>':'')+'<div class="talk-grid">'+g.items.map(talkCard).join("")+'</div></div>'; }).join("")
+      : "<p class='empty-note'>Conference talks and posters will be posted here soon.</p>"; }
 
   // Professor
   var pf=(D.교수&&D.교수[0])||{};
