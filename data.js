@@ -433,7 +433,7 @@ const 내용 = {
       사진: ["images/gallery/lab-meeting-2.jpg"] },
     { 제목: "The 57th KIEE Summer Conference", 날짜: "2026.07.08 – 07.11",
       설명: "Yongpyong Resort, Pyeongchang. Oral presentation by Prof. Minhee Kim; the paper received the Excellent Paper Award (KOEN President’s Award).",
-      사진: ["images/gallery/2026-07-kiee-summer-1.jpg", "images/gallery/2026-07-kiee-summer-2.jpg", "images/gallery/2026-07-kiee-summer-3.jpg"] },
+      사진: ["images/gallery/2026-07-kiee-summer-1.jpg", "images/gallery/2026-07-kiee-summer-2.jpg"] },
   ],
 
   // ▷ JOIN ───────────────────────────────────────────
